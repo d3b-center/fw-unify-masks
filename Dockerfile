@@ -1,12 +1,7 @@
-FROM python:3.9.7-slim-buster
+FROM python:3.12-slim
 
 ENV FLYWHEEL="/flywheel/v0"
 WORKDIR ${FLYWHEEL}
-
-# install main dependenices
-RUN pip install flywheel_gear_toolkit
-RUN pip install fw_core_client
-RUN pip install flywheel-sdk
 
 
 # copy main files into working directory
