@@ -1,6 +1,4 @@
 import logging
-import zipfile
-import os
 import shutil
 import json
 
@@ -8,7 +6,7 @@ from flywheel_gear_toolkit import GearToolkitContext
 import flywheel
 from .run_level import get_analysis_run_level_and_hierarchy
 
-from .im_functions import *
+from .im_functions import combine_two_images
 import nibabel as nib
 
 log = logging.getLogger(__name__)

@@ -1,13 +1,10 @@
 #!/usr/bin/env python
 """The run script."""
-import logging
 import sys
 
 from flywheel_gear_toolkit import GearToolkitContext
 
 from fw_unify_masks.main import run
-
-log = logging.getLogger(__name__)
 
 def main(context: GearToolkitContext) -> None:  # pragma: no cover
     """Run."""
