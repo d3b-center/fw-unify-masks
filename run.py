@@ -1,20 +1,14 @@
 #!/usr/bin/env python
 """The run script."""
-import logging
 import sys
 
 from flywheel_gear_toolkit import GearToolkitContext
 
 from fw_unify_masks.main import run
-from fw_unify_masks.parser import parse_config
-
-log = logging.getLogger(__name__)
 
 def main(context: GearToolkitContext) -> None:  # pragma: no cover
-    """Parse config and run."""
-    fw = parse_config(context)
-
-    e_code = run(fw, context)
+    """Run."""
+    e_code = run(context)
 
     sys.exit(e_code)
 

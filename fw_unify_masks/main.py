@@ -1,15 +1,12 @@
 import logging
-import zipfile
-import os
 import shutil
 import json
 
-from fw_core_client import CoreClient
 from flywheel_gear_toolkit import GearToolkitContext
 import flywheel
 from .run_level import get_analysis_run_level_and_hierarchy
 
-from .im_functions import *
+from .im_functions import combine_two_images
 import nibabel as nib
 
 log = logging.getLogger(__name__)
@@ -17,11 +14,10 @@ log = logging.getLogger(__name__)
 fw_context = flywheel.GearContext()
 fw = fw_context.client
 
-def run(client: CoreClient, gtk_context: GearToolkitContext):
+def run(gtk_context: GearToolkitContext):
     """Main entrypoint
 
     Args:
-        client (CoreClient): Client to connect to API
         gtk_context (GearToolkitContext)
     """
     # get the Flywheel hierarchy for the run

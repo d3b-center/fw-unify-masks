@@ -1,20 +1,14 @@
-FROM python:3.9.7-slim-buster
+FROM python:3.12.16-slim-trixie
 
 ENV FLYWHEEL="/flywheel/v0"
 WORKDIR ${FLYWHEEL}
 
-# install main dependenices
-RUN pip install flywheel_gear_toolkit
-RUN pip install fw_core_client
-RUN pip install flywheel-sdk
-
+# install dependencies first so the layer is cached across code changes
+COPY requirements.txt $FLYWHEEL/
+RUN pip install --no-cache-dir -r requirements.txt
 
 # copy main files into working directory
-COPY run.py manifest.json requirements.txt $FLYWHEEL/
-COPY fw_unify_masks ${FLYWHEEL}/fw_unify_masks 
 COPY ./ $FLYWHEEL/
-
-RUN pip install -r requirements.txt
 
 # start the pipeline
 RUN chmod a+x $FLYWHEEL/run.py
